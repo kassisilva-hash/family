@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeria de Memórias — Memórias de uma Família</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* ─── Estilos específicos da galeria ─── */
+    body {
+      background-image: radial-gradient(circle at 1px 1px, var(--color-border) 1px, transparent 0);
+      background-size: 26px 26px;
+    }
+
+    .gallery-hero {
+      position: relative;
+    }
+
+    .gallery-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--color-accent-ultra) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Número de fotos */
+    .gallery-count {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      letter-spacing: 0.08em;
+      display: block;
+      margin-top: 4px;
+      transition: color var(--t-smooth);
+    }
+
+    /* Etiquetas nas fotos */
+    .masonry-item .item-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 100%);
+      color: white;
+      font-size: 0.72rem;
+      padding: var(--sp-md) var(--sp-sm) var(--sp-sm);
+      opacity: 0;
+      transition: opacity var(--t-fast);
+      font-style: italic;
+      letter-spacing: 0.05em;
+    }
+
+    .masonry-item:hover .item-label {
+      opacity: 1;
+    }
+
+    /* Instrução de adição de foto */
+    .add-instruction {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-lg);
+      max-width: 700px;
+      margin: 0 auto var(--sp-xl);
+      box-shadow: 0 4px 16px var(--color-shadow);
+      transition: all var(--t-smooth);
+    }
+
+    .add-instruction h3 {
+      font-family: var(--font-heading);
+      font-style: italic;
+      color: var(--color-accent);
+      font-size: 1.1rem;
+      margin-bottom: var(--sp-sm);
+      transition: color var(--t-smooth);
+    }
+
+    .add-instruction code {
+      background: var(--color-accent-ultra);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 2px 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      color: var(--color-accent);
+      transition: all var(--t-smooth);
+    }
+
+    .add-instruction ol {
+      margin-top: var(--sp-sm);
+      padding-left: var(--sp-lg);
+      color: var(--color-text-muted);
+      font-size: 0.87rem;
+      line-height: 1.9;
+    }
+
+    /* Separador de categorias */
+    .category-label {
+      font-family: var(--font-heading);
+      font-style: italic;
+      color: var(--color-accent);
+      font-size: 1.15rem;
+      text-align: center;
+      margin: var(--sp-xl) 0 var(--sp-md);
+      transition: color var(--t-smooth);
+    }
+
+    /* Masonry items — proporções variadas para efeito orgânico */
+    .masonry-item:nth-child(3n)   { aspect-ratio: 1 / 1; }
+    .masonry-item:nth-child(3n+1) { aspect-ratio: 3 / 4; }
+    .masonry-item:nth-child(3n+2) { aspect-ratio: 4 / 3; }
+
+    /* Hover: leve rotação em alguns itens */
+    .masonry-item:nth-child(odd):hover  { transform: scale(1.02) rotate(0.5deg); }
+    .masonry-item:nth-child(even):hover { transform: scale(1.02) rotate(-0.5deg); }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVEGAÇÃO
+  ═══════════════════════════════════════ -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      Memórias <span>de uma Família</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="familia.html">Família</a></li>
+      <li><a href="mae.html">Mãe</a></li>
+      <li><a href="pai.html">Pai</a></li>
+      <li><a href="bebe.html">Bebê</a></li>
+      <li><a href="pet.html">Pet</a></li>
+      <li><a href="galeria.html" class="active">Galeria</a></li>
+    </ul>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       CONTEÚDO PRINCIPAL
+  ═══════════════════════════════════════ -->
+  <main class="page-wrapper">
+
+    <!-- HERO DA GALERIA -->
+    <header class="gallery-hero">
+      <div style="padding:var(--sp-xl) var(--sp-md) var(--sp-lg); text-align:center; position:relative; z-index:1">
+        <h1 class="anim-fade-up">Galeria de Memórias</h1>
+        <span class="ornament">✦ ✦ ✦</span>
+        <p style="color:var(--color-text-muted); font-size:0.88rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:300" class="anim-fade-up delay-1">
+          Cada foto, um tesouro. Cada momento, eterno.
+        </p>
+        <span class="gallery-count anim-fade-up delay-2" id="photoCount"></span>
+      </div>
+    </header>
+
+    <!-- FILTROS POR CATEGORIA -->
+    <div class="gallery-filters anim-fade-up delay-2" style="padding:0 var(--sp-md)">
+      <button class="filter-btn active" data-filter="all">Todas</button>
+      <button class="filter-btn" data-filter="familia">Família</button>
+      <button class="filter-btn" data-filter="mae">Mãe</button>
+      <button class="filter-btn" data-filter="pai">Pai</button>
+      <button class="filter-btn" data-filter="bebe">Bebê</button>
+      <button class="filter-btn" data-filter="pet">Pet</button>
+      <button class="filter-btn" data-filter="viagem">Viagens</button>
+      <button class="filter-btn" data-filter="especial">Especiais</button>
+    </div>
+
+    <!-- INSTRUÇÃO DE COMO ADICIONAR FOTOS -->
+    <div class="add-instruction anim-fade-up" style="margin:var(--sp-lg) auto">
+      <h3>📌 Como adicionar fotos</h3>
+      <ol>
+        <li>Coloque as imagens em uma pasta chamada <code>fotos/</code> dentro do projeto</li>
+        <li>No HTML abaixo, substitua cada <code>&lt;!-- placeholder --&gt;</code> pelo elemento de imagem</li>
+        <li>Use o atributo <code>data-category="familia"</code> para o filtro funcionar</li>
+        <li>Use o atributo <code>data-lightbox="fotos/nome.jpg"</code> para abrir em tela cheia</li>
+      </ol>
+      <p style="margin-top:var(--sp-sm); font-size:0.82rem; color:var(--color-text-muted)">
+        Exemplo: <code>&lt;div class="masonry-item" data-category="familia" data-lightbox="fotos/foto1.jpg"&gt;&lt;img src="fotos/foto1.jpg" alt="Descrição" /&gt;&lt;/div&gt;</code>
+      </p>
+    </div>
+
+    <!-- ═══ GALERIA MASONRY ═══════════════════ -->
+    <div class="gallery-masonry" id="galleryGrid">
+
+      <!-- ══ FOTOS REAIS ══════════════════════════════════════════ -->
+
+      <!-- Kassi na infância -->
+      <div class="masonry-item ratio-tall" data-category="mae" data-lightbox="fotos/mae/baby kassi.jpg">
+        <img src="fotos/mae/baby kassi.jpg" alt="Kassi na infância" style="object-position: center 42%;" />
+        <span class="item-label">Kassi na infância 🧸</span>
+      </div>
+
+      <!-- Natan bebê -->
+      <div class="masonry-item ratio-square" data-category="pai" data-lightbox="fotos/pai/baby natan.jpg">
+        <img src="fotos/pai/baby natan.jpg" alt="Natan bebê" style="object-position: center 28%;" />
+        <span class="item-label">Natan bebê 🧸</span>
+      </div>
+
+      <!-- Xodo na cama -->
+      <div class="masonry-item ratio-tall" data-category="pet" data-lightbox="fotos/pet/xodo01.jpg">
+        <img src="fotos/pet/xodo01.jpg" alt="Xodo" style="object-position: center 28%;" />
+        <span class="item-label">Xodo na ponta da cama 🐱</span>
+      </div>
+
+      <!-- Xodo laranjinha -->
+      <div class="masonry-item ratio-square" data-category="pet" data-lightbox="fotos/pet/xodo.jpg">
+        <img src="fotos/pet/xodo.jpg" alt="Xodo" style="object-position: 52% 22%;" />
+        <span class="item-label">Imenso 😄🐾</span>
+      </div>
+
+      <!-- ══ ESPAÇOS PARA FOTOS FUTURAS ════════════════════════════ -->
+
+      <!-- PLACEHOLDERS — Família -->
+      <div class="masonry-item" data-category="familia">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">👨‍👩‍👧</span>
+          Momento em família<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="familia">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">🏡</span>
+          Lar doce lar<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="especial">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">🎉</span>
+          Celebração<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <!-- PLACEHOLDERS — Mãe -->
+      <div class="masonry-item" data-category="mae">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">🌸</span>
+          Mamãe<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="mae">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">💄</span>
+          Momento especial<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <!-- PLACEHOLDERS — Pai -->
+      <div class="masonry-item" data-category="pai">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">🌿</span>
+          Papai<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="pai">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">⚽</span>
+          Hobby do Pai<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <!-- PLACEHOLDERS — Bebê -->
+      <div class="masonry-item" data-category="bebe">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">👶</span>
+          Bebê<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="bebe">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">🌟</span>
+          Ultrassom<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="bebe">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">🧸</span>
+          Enxoval<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <!-- PLACEHOLDERS — Viagem -->
+      <div class="masonry-item" data-category="viagem">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">✈️</span>
+          Viagem juntos<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="viagem">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">🌅</span>
+          Pôr do sol<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <!-- PLACEHOLDERS — Especiais -->
+      <div class="masonry-item" data-category="especial">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">💍</span>
+          Momento especial<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="familia">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">🎂</span>
+          Aniversário<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="especial">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">🌺</span>
+          Primavera da família<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="familia">
+        <div class="masonry-ph">
+          <span class="masonry-ph-icon">🍽️</span>
+          À mesa juntos<br/><em style="font-size:0.65rem">Adicionar foto aqui</em>
+        </div>
+      </div>
+
+    </div><!-- /gallery-masonry -->
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Fechar lightbox">✕</button>
+      <img id="lightbox-img" src="" alt="Foto ampliada" />
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer class="page-footer">
+      <span class="footer-brand-text">Memórias de uma Família</span>
+      &copy; <span id="year"></span> — Todos os direitos reservados. Feito com amor ♥
+    </footer>
+
+  </main>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Conta e exibe o número de fotos com imagem real
+    document.addEventListener('DOMContentLoaded', () => {
+      const items   = document.querySelectorAll('.masonry-item');
+      const withImg = document.querySelectorAll('.masonry-item img').length;
+      const countEl = document.getElementById('photoCount');
+      if (countEl && withImg > 0) {
+        countEl.textContent = `${withImg} memória${withImg !== 1 ? 's' : ''} guardada${withImg !== 1 ? 's' : ''}`;
+      } else if (countEl) {
+        countEl.textContent = `${items.length} espaços esperando por fotos`;
+      }
+    });
+  </script>
+</body>
+</html>
